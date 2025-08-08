@@ -908,7 +908,7 @@ function PublicSongPlayer() {
   );
 }
 
-export default function App() {
+function AppContent() {
   const searchParams = useSearchParams();
   const sharedSongId = searchParams.get("song");
 
@@ -929,5 +929,17 @@ export default function App() {
         </>
       )}
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <React.Suspense fallback={
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-cyan-400 font-mono animate-pulse">LOADING...</div>
+      </div>
+    }>
+      <AppContent />
+    </React.Suspense>
   );
 }
